@@ -1,5 +1,5 @@
 import { store, addRow, deleteRow, todayISO } from '../store.js';
-import { el, card, sectionTitle, emptyState, toast } from '../ui.js';
+import { el, card, sectionTitle, emptyState, toast, formatDate } from '../ui.js';
 
 function entryForm() {
   const g1 = el('input', { class: 'input', placeholder: 'Талархал 1' });
@@ -46,7 +46,7 @@ function entryForm() {
 function entryCard(entry) {
   return card([
     el('div', { class: 'journal-head' }, [
-      el('div', { class: 'journal-date' }, entry['Огноо']),
+      el('div', { class: 'journal-date' }, formatDate(entry['Огноо'])),
       el('button', { class: 'btn btn-sm', title: 'Устгах', onclick: async () => {
         if (!window.confirm('Тэмдэглэлийг устгах уу?')) return;
         await deleteRow('JOURNAL', entry['JournalID']);

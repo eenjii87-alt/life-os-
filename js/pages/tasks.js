@@ -1,5 +1,5 @@
 import { store, addRow, deleteRow, todayISO } from '../store.js';
-import { el, statusChip, priorityDot, formatDate, toast, emptyState, sectionTitle } from '../ui.js';
+import { el, statusChip, priorityDot, formatDate, formatTime, toast, emptyState, sectionTitle } from '../ui.js';
 import { STATUS } from '../config.js';
 import { setStatus, isLocked } from '../task-actions.js';
 import { getContext, taskInContext } from '../context.js';
@@ -7,7 +7,7 @@ import { getContext, taskInContext } from '../context.js';
 function taskRow(task) {
   const locked = isLocked(task);
   const timeRange = task['Эхлэх цаг'] || task['Дуусах цаг']
-    ? `${task['Эхлэх цаг'] || '--:--'}–${task['Дуусах цаг'] || '--:--'}`
+    ? `${formatTime(task['Эхлэх цаг']) || '--:--'}–${formatTime(task['Дуусах цаг']) || '--:--'}`
     : null;
   return el('div', { class: `task-row ${locked ? 'locked' : ''}` }, [
     el('div', { class: 'task-main' }, [

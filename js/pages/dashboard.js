@@ -1,5 +1,5 @@
 import { store, todayISO } from '../store.js';
-import { el, statusChip, priorityDot, formatDate, emptyState, card, sectionTitle, statCard } from '../ui.js';
+import { el, statusChip, priorityDot, formatDate, formatTime, emptyState, card, sectionTitle, statCard } from '../ui.js';
 import { STATUS } from '../config.js';
 import { mascotMood, mascotEmoji } from './assistant.js';
 import { setStatus, reschedule, isLocked } from '../task-actions.js';
@@ -36,7 +36,7 @@ function inRange(task, period) {
 function taskRow(task) {
   const locked = isLocked(task);
   const timeRange = task['Эхлэх цаг'] || task['Дуусах цаг']
-    ? `${task['Эхлэх цаг'] || '--:--'}–${task['Дуусах цаг'] || '--:--'}`
+    ? `${formatTime(task['Эхлэх цаг']) || '--:--'}–${formatTime(task['Дуусах цаг']) || '--:--'}`
     : null;
   return el('div', { class: `task-row ${locked ? 'locked' : ''}` }, [
     el('div', { class: 'task-main' }, [

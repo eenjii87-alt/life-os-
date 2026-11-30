@@ -1,5 +1,5 @@
 import { store, addRow, updateRow, deleteRow, todayISO } from '../store.js';
-import { el, card, sectionTitle, emptyState, toast, statusChip, priorityDot, formatDate } from '../ui.js';
+import { el, card, sectionTitle, emptyState, toast, statusChip, priorityDot, formatDate, formatTime } from '../ui.js';
 import { STATUS } from '../config.js';
 import { setStatus, isLocked } from '../task-actions.js';
 import { getContext, projectInContext, CONTEXT_LABEL } from '../context.js';
@@ -139,7 +139,7 @@ function addProjectTaskForm(project) {
 function projectTaskRow(task) {
   const locked = isLocked(task);
   const timeRange = task['Эхлэх цаг'] || task['Дуусах цаг']
-    ? `${task['Эхлэх цаг'] || '--:--'}–${task['Дуусах цаг'] || '--:--'}`
+    ? `${formatTime(task['Эхлэх цаг']) || '--:--'}–${formatTime(task['Дуусах цаг']) || '--:--'}`
     : null;
   return el('div', { class: `task-row ${locked ? 'locked' : ''}` }, [
     el('div', { class: 'task-main' }, [

@@ -33,6 +33,16 @@ export function priorityDot(priorityId) {
   return el('span', { class: 'priority-tag', title: p ? p['Нэр'] : '' }, [dot, p ? p['Нэр'] : '—']);
 }
 
+export function formatTime(v) {
+  if (!v) return '';
+  const s = String(v);
+  const iso = s.match(/T(\d{2}:\d{2})/); // Google Sheets-ийн цаг нүд ихэвчлэн 1899-12-30T14:00:00.000Z шиг ISO огноо хэлбэрээр ирдэг
+  if (iso) return iso[1];
+  const plain = s.match(/^(\d{2}:\d{2})/);
+  if (plain) return plain[1];
+  return s.slice(0, 5);
+}
+
 export function formatDate(iso) {
   if (!iso) return '—';
   const d = new Date(iso);

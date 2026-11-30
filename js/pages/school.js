@@ -1,5 +1,5 @@
 import { store, addRow, updateRow, deleteRow, todayISO } from '../store.js';
-import { el, statusChip, priorityDot, formatDate, toast, emptyState, sectionTitle, card } from '../ui.js';
+import { el, statusChip, priorityDot, formatDate, formatTime, toast, emptyState, sectionTitle, card } from '../ui.js';
 import { STATUS } from '../config.js';
 import { setStatus, isLocked } from '../task-actions.js';
 
@@ -57,7 +57,7 @@ function scheduleSection() {
     el('div', { class: 'schedule-day' }, [
       el('div', { class: 'schedule-day-name' }, day),
       ...byDay[day].map((s) => el('div', { class: 'schedule-item' }, [
-        el('div', { class: 'schedule-time' }, `${(s['Эхлэх цаг'] || '').slice(0, 5)}–${(s['Дуусах цаг'] || '').slice(0, 5)}`),
+        el('div', { class: 'schedule-time' }, `${formatTime(s['Эхлэх цаг']) || '--:--'}–${formatTime(s['Дуусах цаг']) || '--:--'}`),
         el('div', { class: 'schedule-name' }, s['Хичээлийн нэр']),
         s['Байршил'] ? el('div', { class: 'schedule-loc' }, s['Байршил']) : null,
         el('button', { class: 'btn btn-sm btn-failed', onclick: async () => {

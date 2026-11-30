@@ -10,8 +10,9 @@ export function el(tag, attrs = {}, children = []) {
     else if (v !== undefined && v !== null) node.setAttribute(k, v === true ? '' : v);
   }
   (Array.isArray(children) ? children : [children]).forEach((c) => {
-    if (c === null || c === undefined) return;
-    node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    if (c === null || c === undefined || c === false) return;
+    const isNode = typeof c === 'object' && typeof c.nodeType === 'number';
+    node.appendChild(isNode ? c : document.createTextNode(String(c)));
   });
   return node;
 }
